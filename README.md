@@ -1,4 +1,4 @@
-# Scientific PPT Plotting Skill
+# Scientific PPT Plotting Skill V2.0
 
 A reusable workflow for publication-quality scientific figures and clear research-group-meeting slides, with Python/Matplotlib templates.
 
@@ -38,3 +38,27 @@ The demo writes output files to a `figures/` directory by default, including PDF
 6. Check readability at the actual slide or manuscript size.
 
 See [SKILL.md](SKILL.md) and [the plotting standard](references/plotting-standard.md) for details.
+
+
+---
+
+# V2.0 — Semiconductor & TCAD Edition
+
+V2.0 extends the original physics plotting workflow with semiconductor layout and schematic standards, multi-panel engineering presentation layouts, and TCAD convergence diagnostics.
+
+New files:
+- [TCAD visualization guide](references/tcad-visualization.md)
+- [Reusable Matplotlib style](scripts/plot_style.py)
+
+Install for Codex (Linux):
+```bash
+mkdir -p ~/.agents/skills
+git clone https://github.com/AnonTGW/Scientific_ppt_plotting.git ~/.agents/skills/scientific-ppt-plotting
+```
+
+For an existing Git checkout, update without discarding local changes:
+```bash
+git -C ~/.agents/skills/scientific-ppt-plotting pull --ff-only
+```
+
+Restart the Codex session if needed and request the scientific-ppt-plotting skill by name. The original demo and CSV interface remain available. The new mesh illustration is synthetic and is not a TCAD prediction.
