@@ -8,36 +8,14 @@ import matplotlib
 matplotlib.use("Agg")  # Works on headless servers and in SSH sessions
 import matplotlib.pyplot as plt
 
-BLUE = "#0072B2"
-VERMILION = "#D55E00"
-GREEN = "#009E73"
+from plot_style import COLORS, apply_style as shared_style
+
+BLUE = COLORS["baseline"]
+VERMILION = COLORS["modified"]
+GREEN = COLORS["optimized"]
 
 def apply_style():
-    plt.rcParams.update({
-        "font.family": "STIXGeneral",
-        "mathtext.fontset": "stix",
-        "font.size": 16,
-        "axes.labelsize": 20,
-        "xtick.labelsize": 16,
-        "ytick.labelsize": 16,
-        "legend.fontsize": 16,
-        "axes.linewidth": 1.1,
-        "lines.linewidth": 3.0,
-        "lines.markersize": 7,
-        "xtick.direction": "in",
-        "ytick.direction": "in",
-        "xtick.major.size": 6,
-        "ytick.major.size": 6,
-        "xtick.minor.size": 3,
-        "ytick.minor.size": 3,
-        "xtick.top": True,
-        "ytick.right": True,
-        "figure.facecolor": "white",
-        "axes.facecolor": "white",
-        "savefig.facecolor": "white",
-        "svg.fonttype": "none",   # Editable text in SVG
-        "pdf.fonttype": 42,
-    })
+    shared_style(presentation=True)
 
 def finish(fig, ax, out_dir, stem):
     ax.minorticks_on()
@@ -101,6 +79,40 @@ def plot_csv(x, y, filename, xlabel, ylabel, output, label):
     ax.set_ylabel(ylabel)
     finish(fig, ax, output, "csv_plot")
 
+def demo_mesh(out_dir):
+    """Schematic bin approximation only, not a TCAD discretization."""
+    def field(z):
+        return np.exp(-((z - .3) / np.where(z < .3, .10, .27))**2)
+    z = np.linspace(0, 1.2, 800)
+    with matplotlib.rc_context():
+        shared_style()
+        fig, axes = plt.subplots(1, 3, figsize=(10, 3.4), sharex=True,
+                                 sharey=True, constrained_layout=True)
+        for i, (ax, title, n) in enumerate(zip(axes,
+                ("Continuous profile", "Fine bins", "Coarse bins"), (0, 48, 12))):
+            if n:
+                edges = np.linspace(0, 1.2, n + 1)
+                mids = (edges[:-1] + edges[1:]) / 2
+                ax.bar(edges[:-1], field(mids), width=np.diff(edges),
+                       align="edge", color=COLORS["light_blue"],
+                       edgecolor=BLUE, linewidth=.65)
+                ax.plot(z, field(z), "--", color=COLORS["reference"], linewidth=1)
+            else:
+                ax.fill_between(z, field(z), color=COLORS["light_blue"])
+                ax.plot(z, field(z), color=BLUE)
+            ax.set_title(title)
+            ax.set_xlabel(r"Depth ($\mu$m)")
+            ax.set_xlim(0, 1.2)
+            ax.set_ylim(0, 1.1)
+            ax.text(.03, .95, f"({chr(97+i)})", transform=ax.transAxes,
+                    va="top", fontweight="bold")
+        axes[0].set_ylabel("Normalized electric field")
+        fig.suptitle("Schematic only — not TCAD results", color=COLORS["navy"])
+        for ext in ("png", "svg", "pdf"):
+            fig.savefig(out_dir / f"mesh_schematic.{ext}", dpi=600,
+                        bbox_inches="tight")
+        plt.close(fig)
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", default="figures", help="Output directory")
@@ -123,6 +135,7 @@ def main():
     else:
         demo_electric_field(output)
         demo_gain_bias(output)
+        demo_mesh(output)
     print(f"Plots saved in: {output.resolve()}")
 
 if __name__ == "__main__":
