@@ -3,7 +3,7 @@ name: scientific-ppt-plotting
 description: Create clear, reproducible, presentation-ready scientific plots using Python and Matplotlib, especially for LGAD/Sentaurus TCAD, Geant4, ROOT, and physics group meetings.
 ---
 
-# Scientific PPT Plotting
+# Scientific PPT Plotting V2.0
 
 Use this skill whenever the user requests scientific plots, presentation figures, or visual cleanup of plots intended for a research group meeting or PowerPoint.
 
@@ -50,3 +50,16 @@ Generate readable, accurate, reproducible scientific figures for 16:9 research p
 - Prefer direct labels or short borderless legends; avoid excessive grids, gradients, and 3D visual effects.
 
 Consult `references/plotting-standard.md` for rules, and `scripts/plot_demo.py` for a runnable example.
+
+---
+
+# V2.0 — Semiconductor & TCAD Edition
+
+For all new figures, consult references/plotting-standard.md and, for semiconductor work, references/tcad-visualization.md. Use scripts/plot_style.py for shared styles. The V2 defaults below supersede conflicting V1 visual defaults; scientific integrity rules remain mandatory.
+
+- Prefer white backgrounds, dark navy slide titles, restrained flat 2D graphics, consistent identities, and minimal ornament. Use actual final-size readability rather than a fixed font size for all figures.
+- Use multi-panel matrices, left-figure/right-conclusion layouts, and overall-device → unit → junction-detail layouts. Keep aligned axes, comparable scales and shared legends where appropriate.
+- Generate accurate geometry from GDS/KLayout, CAD or code; label non-scale drawings. Use illustrative curves only with an explicit schematic label.
+- For TCAD mesh studies, hold physical parameters fixed, preserve native nodes, compare static and transient quantities, and document convergence. Do not infer high-field broadening or gain overestimation solely from mesh spacing.
+- For LGAD charge gain use consistent baseline subtraction, sign conventions, excitation and integration windows for PIN and LGAD. Peak current ratio is not charge gain.
+- Export SVG, PDF, and 300–600 dpi PNG; retain data, code, units and run conditions. Report missing inputs and unverified assumptions.
