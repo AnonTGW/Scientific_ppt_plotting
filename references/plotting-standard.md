@@ -84,3 +84,18 @@ Preserve event-selection cuts, histogram weights, normalization, binomial effici
 ## Suggested caption or slide summary
 
 **Finding:** one sentence describing what the plotted evidence shows. Follow with operating conditions and a note about statistics/uncertainties when relevant.
+
+
+---
+
+# V2.0 visual defaults (supersede conflicting earlier visual defaults)
+
+Use white background, dark navy #173B67 titles, flat vector shapes and restrained colors. Default curve identities: baseline #245DA8, modified #C33D3D, optimized #258579, comparison #8055A5, reference #808080. Preserve established project mappings; use linestyles and markers as well as color. Supporting fill #DCEAF7, functional yellow #F4DF83, neutral gray #9CA3AF, body text #20242A.
+
+Semiconductor layer colors (project conventions, not industry standards): N+ #4879B5; P+ gain #F4DF83; P− bulk #DCEAF7; P+ back contact #CDA1AC; JTE/GTE #A99BCB; P-stop #343B73; metal #A4AAB2; SiO2 #DCE6DC. Respect existing GDS layer maps.
+
+Typography: Arial or available sans-serif; Chinese Noto Sans CJK SC or Microsoft YaHei; STIX math. Typical compact plot labels 12 pt, ticks/legend 10 pt, lines 1.8–2.2 pt, axes 0.8–1.2 pt, markers 3–5 pt; enlarge for projected single plots as described above. Slide title 30–36 pt, body 18–22 pt. Manuscript final-size labels typically 8–10 pt, subject to journal requirements.
+
+16:9 slide: white canvas, 0.6–1 cm side margins, 0.3–0.6 cm panel gaps, title region roughly 8–12% of height. Layout options: left figure/right conclusions; comparable panel matrix; physical chain (doping → field → ionization → gain); multiscale layout (whole device → cell → junction detail) with locator boxes and connectors. Do not use heavy borders, decorative gradients or shadows. Use red sparingly for evidence-backed findings. Use consistent panel letters and alignment. Real geometry must preserve aspect ratio or explicitly state distortion; schematics must state Not to scale.
+
+Export SVG/PDF and PNG at 300–600 dpi. Check font availability and rendering at final size; SVG editable text requires compatible fonts on the receiving machine. Keep data and scripts separately, use descriptive filenames and retain simulation conditions. See tcad-visualization.md for specialized rules.
